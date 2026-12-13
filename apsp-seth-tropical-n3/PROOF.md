@@ -45,4 +45,4 @@ With balanced halves and $n, m \ge 1$, the input size $M$ to the assumed diamete
 
 ## Provenance and verification
 
-The Lean proofs were developed by Paul Miller with AI assistance and ported from `RhoFloor/FineGrainedApspSethAndTropicalFloor.lean` and sketch 72. Run `LEAN_NUM_THREADS=2 taskset -c 0-3 lake build Challenge Solution Audit` on Linux. The audit compares both compiled interfaces and checks each headline proof's transitive axioms against `propext`, `Classical.choice`, and `Quot.sound`.
+The Lean proofs and exposition were developed by Paul Miller with AI assistance (covering mathematical exploration, Lean proof engineering, and documentation) and ported from `RhoFloor/FineGrainedApspSethAndTropicalFloor.lean` and sketch 72 in the author's private, non-public local workspace `rhofloor` (`3a60e21ca1b4b3941b200b95472573f25c231af4`, not hosted publicly and recorded here for provenance only). Run `LEAN_NUM_THREADS=2 taskset -c 0-3 lake build Challenge Solution Audit` on Linux. The audit compares both compiled interfaces and checks each headline proof's transitive axioms against `propext`, `Classical.choice`, and `Quot.sound`.

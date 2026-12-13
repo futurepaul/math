@@ -57,7 +57,7 @@ sources:
 related_formalizations:
   - id: rhofloor@3a60e21ca1b4b3941b200b95472573f25c231af4
     relationship: adapts
-    note: Ported from RhoFloor/FineGrainedApspSethAndTropicalFloor.lean and accompanying mathematical sketch 72 in the author's upstream Lean workspace.
+    note: Ported from RhoFloor/FineGrainedApspSethAndTropicalFloor.lean and accompanying mathematical sketch 72 in the author's private, non-public local research workspace (rhofloor, revision 3a60e21ca1b4b3941b200b95472573f25c231af4; unavailable for independent external inspection and retained here purely as a provenance record).
 status:
   scope: Proves exact gate-count lower bounds in the specified circuit models. The Boolean cubic statement
     requires faithfulness to the natural-number product. The APSP headline states exact reduction identities,
@@ -169,8 +169,8 @@ status:
 automation:
   methods:
     - method: agent
-      framework: AI-assisted Lean proof development
-      prompting_notes: Paul Miller directed the original mathematical formalization.
+      framework: AI-assisted mathematical exploration, exposition, and Lean proof development
+      prompting_notes: Paul Miller directed the mathematical exploration, exposition, and Lean formalization with AI assistance (frontier LLM coding agents).
     - method: agent
       framework: Codex through T3 Code
       tool_setup: Lean 4.36.0 and Mathlib4 v4.36.0 on Linux

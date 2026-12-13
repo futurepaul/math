@@ -95,7 +95,7 @@ sources:
 related_formalizations:
   - id: "rhofloor@3a60e21ca1b4b3941b200b95472573f25c231af4"
     relationship: "adapts"
-    note: "Ported from MulAllNMCFloor, MulMCSuperLogStarFloor, MulMCBoundedDepthLinearFloor, and MatrixMulMCFloor in the author's upstream Lean workspace."
+    note: "Ported from MulAllNMCFloor, MulMCSuperLogStarFloor, MulMCBoundedDepthLinearFloor, and MatrixMulMCFloor in the author's private, non-public local research workspace (rhofloor, revision 3a60e21ca1b4b3941b200b95472573f25c231af4; unavailable for independent external inspection and retained here purely as a provenance record)."
 
 status:
   scope: >-
@@ -261,12 +261,14 @@ automation:
     - method: "agent"
       models:
         - "frontier LLM coding agents (Gemini / Claude / GPT family)"
-      framework: "AI-assisted mathematical formalization"
+      framework: "AI-assisted mathematical exploration, exposition, and Lean 4 formalization"
       tool_setup: "Lean 4.36.0, Mathlib4 v4.36.0, Lake Comparator, and Nanoda."
       prompting_notes: >-
-        Interactive proof engineering directed by Paul Miller and verified exclusively
-        against the Lean 4.36.0 kernel, Audit.lean, and Nanoda (`lake comparator`), with
-        zero sorry outside Challenge.lean and zero native_decide.
+        Interactive mathematical exploration, exposition, and Lean 4 proof engineering
+        directed by Paul Miller with AI assistance (see paper/paper.pdf and paper/paper.md
+        in the companion repository for the full account), verified exclusively against the
+        Lean 4.36.0 kernel, Audit.lean, and Nanoda (`lake comparator`), with zero sorry
+        outside Challenge.lean and zero native_decide.
 
 fidelity:
   divergences: >-
