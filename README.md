@@ -34,9 +34,9 @@ A self-contained 33-page mathematical exposition expanding every proof from `mul
 
 ---
 
-## Companion Repository (`mathadjacent`)
+## Companion Repository (`bitcoinmath`)
 
-Additional verified Lean 4 formalizations — including packages that use an earlier toolchain or local statement imports (kept out of this repository so repository-wide Palomar checks stay clean), classical/CSLib-adjacent libraries (`b2-4n-floor`, `razborov-smolensky-ac0p`, `algebraic-rigidity-and-ips`, `b2-superlinear-distinctness`), and archived constructions (`crossing-width-free-fermion`) — live in the companion [**`futurepaul/mathadjacent`**](https://github.com/futurepaul/mathadjacent) repository.
+Additional verified Lean 4 formalizations — including Bitcoin/`secp256k1` and NIST P-521 proofs, active frontier research tracks, classical/CSLib-adjacent packages (`b2-4n-floor`, `razborov-smolensky-ac0p`, `algebraic-rigidity-and-ips`, `b2-superlinear-distinctness`, `crossing-width-free-fermion`), and works-in-progress kept out of this repository so repository-wide Palomar checks stay clean — live in [**`futurepaul/bitcoinmath`**](https://github.com/futurepaul/bitcoinmath).
 
 ---
 
