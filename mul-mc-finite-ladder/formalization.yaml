@@ -159,7 +159,7 @@ alignment:
   namespace: "MulMCFiniteLadder"
   statements:
     - source: "PROOF.md Section 1 (Exact nonlinear gate compilation)"
-      lean: "MulMCFiniteLadder.Foundation.b2Circuit_to_mcCircuit_mcSize"
+      lean: "MulMCFiniteLadder.b2Circuit_to_mcCircuit_mcSize"
       module: "MulMCFiniteLadder.Foundation.B2Bridge"
       status: "proved"
       note: "Evaluation preservation is proved by b2Circuit_to_mcCircuit_eval."

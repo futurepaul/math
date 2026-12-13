@@ -13,8 +13,8 @@ A `B2Circuit` permits all 16 binary truth tables and charges for the eight whose
 algebraic normal form has a quadratic term. For a truth table with polynomial
 $c+su+tv+wuv$, the translation evaluates the affine part for free and adds
 one multiplication exactly when $w=1$.
-`Foundation.b2Circuit_to_mcCircuit_eval` and
-`Foundation.b2Circuit_to_mcCircuit_mcSize` prove preservation of evaluation
+`MulMCFiniteLadder.b2Circuit_to_mcCircuit_eval` and
+`MulMCFiniteLadder.b2Circuit_to_mcCircuit_mcSize` prove preservation of evaluation
 and exact preservation of the counted gates. The definitions are in
 [Spec.lean](MulMCFiniteLadder/Spec.lean) and the translation is in
 [B2Bridge.lean](MulMCFiniteLadder/Foundation/B2Bridge.lean).

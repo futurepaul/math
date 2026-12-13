@@ -17,6 +17,15 @@ These two companion packages study the unrestricted non-bilinear Boolean multipl
 
 ---
 
+## Companion Manuscript
+
+A self-contained 33-page mathematical exposition expanding every proof from `mul-mc-all-n` and `mul-mc-finite-ladder` (so readers can verify the unrestricted alternating-shift argument, fixed-depth bounds, and finite ladder without reading Lean) is included in [`paper/`](./paper/):
+
+- **Manuscript:** [`paper/paper.pdf`](./paper/paper.pdf) · [`paper/paper.tex`](./paper/paper.tex) · [`paper/paper.md`](./paper/paper.md)
+- **Traceability & Independent Checks:** [`paper/concordance.csv`](./paper/concordance.csv) (267 Lean declarations mapped to paper theorems) · [`paper/check_paper.py`](./paper/check_paper.py)
+
+---
+
 ## Supporting Library
 
 | Package | Summary | Notes & Verification |
@@ -27,7 +36,7 @@ These two companion packages study the unrestricted non-bilinear Boolean multipl
 
 ## Companion Repository (`mathadjacent`)
 
-Additional verified Lean 4 formalizations — including packages that use an earlier toolchain or local statement imports (kept out of this repository so repository-wide Palomar checks stay clean), classical/CSLib-adjacent libraries (`b2-4n-floor`, `razborov-smolensky-ac0p`, `algebraic-rigidity-and-ips`, `b2-superlinear-distinctness`), and archived constructions (`crossing-width-free-fermion`) — live in the companion **`mathadjacent`** repository.
+Additional verified Lean 4 formalizations — including packages that use an earlier toolchain or local statement imports (kept out of this repository so repository-wide Palomar checks stay clean), classical/CSLib-adjacent libraries (`b2-4n-floor`, `razborov-smolensky-ac0p`, `algebraic-rigidity-and-ips`, `b2-superlinear-distinctness`), and archived constructions (`crossing-width-free-fermion`) — live in the companion [**`futurepaul/mathadjacent`**](https://github.com/futurepaul/mathadjacent) repository.
 
 ---
 
