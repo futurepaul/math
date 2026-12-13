@@ -1,27 +1,52 @@
-# Mechanically Verified Lean 4 Formalizations in Circuit Complexity
+# Lean 4 Formalizations in Complexity Theory
 
 > **Toolchain & Mathlib4 Pin:** `leanprover/lean4:v4.36.0` · Mathlib4 `v4.36.0` (`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`)
-> **Verification Standard:** Self-contained Palomar-compliant Lean 4 (`module`) packages (`Challenge.lean` + `Solution.lean` + `comparator.json` + `formalization.yaml` + `Audit.lean`). Zero `sorry` in solutions, zero custom `axiom`, zero `native_decide`; every headline theorem depends strictly on `[propext, Classical.choice, Quot.sound]`, and every `Challenge.lean` imports only Lean core and Mathlib4.
-> **Methodology & Attribution Disclosure:** These formalizations and mathematical proofs were developed by Paul Miller with AI assistance and verified mechanically in the Lean 4 kernel. Each package explicitly credits the prior mathematical literature on which it builds and discloses exact theorem scope on Page 1. Prior to external peer review, results are stated as *proved here* rather than claimed as priority results.
+> **Verification Standard:** Every package in this repository is a standalone Lean 4 (`module`) project (`Challenge.lean`, `Solution.lean`, `Audit.lean`, `comparator.json`, `formalization.yaml`) with zero `sorry` outside `Challenge.lean`, zero custom `axiom`, zero `native_decide`, pure-Mathlib4 `Challenge.lean` interfaces (`< 300` lines), and strictly standard axioms `[propext, Classical.choice, Quot.sound]`.
+> **Methodology & Attribution Disclosure:** Authored by Paul Miller with AI assistance and mechanically verified in the Lean 4 kernel (`Audit.lean` and `lake comparator` / Nanoda). Prior literature is credited explicitly inside each package. Prior to external peer review, results are stated as *proved and verified here* rather than claimed as peer-reviewed priority results.
 
 ---
 
-## Packages
+## Research Spotlight: Unrestricted Binary Polynomial Multiplication
 
-| Folder | Headline Result | Prior Lineage Credited | Status |
-|---|---|---|---|
-| [`b2-3point125/`](./b2-3point125/) | Full-$B_2$ circuit lower bound $\frac{25}{8}n - 5d = 3.125n - 5d$ for $d$-dimensional affine dispersers (giving $3.125n - O(\log n)$ on Xin Li's explicit affine dispersers) | Paul (1977), Blum (1984), Demenkov–Kulikov (2011), Find–Golovnev–Hirsch–Kulikov (FOCS 2016), Li–Yang (STOC 2022), Xin Li (FOCS 2023) | *Pending Lean 4 completion & dual audit* |
-| [`b2-3point20/`](./b2-3point20/) | Full-$B_2$ circuit lower bound $\frac{16}{5}n - 5d = 3.20n - 5d$ for $(n, n, 2^d)$-quadratic dispersers (unconditional existential $3.20n - O(\log n)$; explicit quadratic dispersers remain open) | Demenkov–Kulikov (2011), Find–Golovnev–Hirsch–Kulikov (FOCS 2016), Golovnev–Kulikov (ITCS 2016) | *Porting & auditing* |
-| [`mul5-mc-11/`](./mul5-mc-11/) | Unconditional multiplicative complexity $\mathrm{MC}(\mathrm{Mul}_5) \ge 11 > 10$ (and $\mathrm{MC}(\mathrm{Mul}_{4,5}) \ge 10$, Frobenius rational-orbit collapse, plus every-field $\mathrm{rk}_{\mathbb{F}}(\mathrm{Det}_n) < \mathrm{rk}_{\mathbb{F}}(\mathrm{HC}_n)$ for $n \ge 5$) | Winograd (1977), Schnorr (1981), Cenk–Hasan (2010), Gregory Morse (`arXiv:2608.30238`, 2026) | *Porting & auditing* |
+These two companion packages study the unrestricted non-bilinear Boolean multiplicative complexity $\mathrm{MC}(\mathrm{Mul}_n)$ — the minimum number of `AND` gates required to compute full binary polynomial multiplication over $\mathbb{F}_2$ with free `XOR`s, constants, and unrestricted reuse of intermediate nonlinear wires.
+
+| Package | Headline Result | Notes & Verification |
+|---|---|---|
+| [`mul-mc-all-n/`](./mul-mc-all-n/) | We prove in Lean 4 a $2n + \Omega(\sqrt{n})$ lower bound ($3m^2 + 17m + 8 \le n \implies \mathrm{MC}(\mathrm{Mul}_n) \ge 2n + 2m + 1$, asymptotically $2n + \frac{2}{\sqrt{3}}\sqrt{n} - O(1)$) on the number of `AND` gates required for full binary polynomial multiplication with free affine operations and unrestricted intermediate computations, together with fixed-AND-depth linear $(2 + c_d)n$ bounds, a MacWilliams `deg ≤ 2` bound, sharp rectangular Hankel/Toeplitz rank-subspace theorems (crediting Meshulam 1995), and binary matrix multiplication bounds (crediting Obuchi Dec. 2026 for surpassing $2n^2$ on square matrices). | 29 headline theorems · `Audit.lean` + Nanoda + local `con-ron` (~70 s) · Palomar-ready |
+| [`mul-mc-finite-ladder/`](./mul-mc-finite-ladder/) | We prove that multiplying two five-coefficient binary polynomials requires at least 12 `AND` gates and verify a known 13-gate construction ($12 \le \mathrm{MC}(\mathrm{Mul}_5) \le 13$), narrowing the previously documented unrestricted `11–13` interval (Morse `arXiv:2608.30238`, Obuchi, Slop Dealer), alongside $11 \le \mathrm{MC}(\mathrm{Mul}_{4,5}) \le 12$, $13 \le \mathrm{MC}(\mathrm{Mul}_{5,6}) \le 16$, $14 \le \mathrm{MC}(\mathrm{Mul}_6) \le 17$, and $16 \le \mathrm{MC}(\mathrm{Mul}_7) \le 22$. | 15 headline theorems · `Audit.lean` clean; see [`mul-mc-finite-ladder/README.md`](./mul-mc-finite-ladder/README.md) for Comparator runtime/provenance note |
 
 ---
 
-## Structure of Each Package
+## Supporting Library
 
-Each subdirectory `<slug>/` is an independent Lean 4 project structured for both human readability and [Palomar Registry](https://palomar-registry.org/how-to-submit) mechanical verification:
-- `Challenge.lean` — Compact (`< 300` lines), pure-Mathlib4 statement interface containing textbook definitions and `sorry`-stubbed headline theorems for easy human auditing.
-- `Solution.lean` + modular proof files (every `.lean` file uses Lean 4 `module` headers and stays well under `10,000` physical lines).
-- `Audit.lean` — Mechanical `#print axioms` and type-equality verification against `Challenge.lean`.
-- `comparator.json` & `formalization.yaml` — Machine-readable Comparator and Palomar metadata.
-- `PROOF.md` — Self-contained human-readable mathematical writeup with full citations, scope disclosures, and a Theorem-to-Lean Concordance table.
-- `lakefile.toml`, `lake-manifest.json`, `lean-toolchain` — Exact reproducible build pin.
+| Package | Summary | Notes & Verification |
+|---|---|---|
+| [`apsp-seth-tropical-n3/`](./apsp-seth-tropical-n3/) | We formalize exact gate counts ($n^3$ additions and $2n^3 - n^2$ total gates, crediting Kerr 1970 and Jerrum–Snir 1982) for integer min-plus matrix multiplication and several classical fine-grained reductions. Potential starting point for [CSLib Frontier #3076](https://github.com/cslib-community/cslib-frontier/issues/3076). | 12 headline theorems · `Audit.lean` + Nanoda · Palomar-ready |
+
+---
+
+## Companion Repository (`mathadjacent`)
+
+Additional verified Lean 4 formalizations — including packages that use an earlier toolchain or local statement imports (kept out of this repository so repository-wide Palomar checks stay clean), classical/CSLib-adjacent libraries (`b2-4n-floor`, `razborov-smolensky-ac0p`, `algebraic-rigidity-and-ips`, `b2-superlinear-distinctness`), and archived constructions (`crossing-width-free-fermion`) — live in the companion **`mathadjacent`** repository.
+
+---
+
+## Verifying Any Package Locally
+
+Inside any package directory `<pkg>/`:
+
+```bash
+lake exe cache get
+lake build Challenge && lake build --wfail <LibraryRoot> Solution Audit && lake env lean Audit.lean
+```
+
+For Comparator / Nanoda replay (see each package's `README.md` for exact target names and timing notes):
+
+```bash
+export PATH="$(dirname "$(elan which lean)"):$PATH"
+lake comparator
+```
+
+## License
+
+Licensed under the Apache License, Version 2.0 (see [`LICENSE`](./LICENSE)).

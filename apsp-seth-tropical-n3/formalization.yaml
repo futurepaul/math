@@ -1,0 +1,232 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: apsp-seth-tropical-n3
+  description: Exact tropical and monotone matrix multiplication circuit bounds, Strassen separation,
+    and fine-grained path, matrix, triangle, SAT, and diameter reductions.
+  authors:
+    - Paul Miller
+  license: Apache-2.0
+  responsible_maintainers:
+    - Paul Miller
+classification:
+  arxiv:
+    - cs.CC
+  msc2020:
+    - 68Q06
+    - 68Q17
+sources:
+  - title: Some Exact Complexity Results for Straight-Line Computations over Semirings
+    authors:
+      - Mark Jerrum
+      - Marc Snir
+    id: https://doi.org/10.1145/322326.322341
+    type: paper
+    location: JACM 29(3), 874–897 (1982)
+    relationship: adapts
+  - title: Gaussian elimination is not optimal
+    authors:
+      - Volker Strassen
+    id: https://doi.org/10.1007/BF02165411
+    type: paper
+    location: Numerische Mathematik 13, 354–356 (1969)
+    relationship: formalizes
+  - title: Subcubic Equivalences Between Path, Matrix, and Triangle Problems
+    authors:
+      - Virginia Vassilevska Williams
+      - Ryan Williams
+    id: https://www.khoury.northeastern.edu/~viola/classes/papers/VassilevskaWilliamsSubcubic.pdf
+    type: paper
+    location: FOCS 2010 and JACM 2018
+    relationship: adapts
+  - title: A new algorithm for optimal 2-constraint satisfaction and its implications
+    authors:
+      - Ryan Williams
+    id: https://people.csail.mit.edu/rrw/2-csp-final.pdf
+    type: paper
+    location: Theoretical Computer Science 348(2–3), 357–365 (2005)
+    relationship: adapts
+  - title: Fast approximation algorithms for the diameter and radius of sparse graphs
+    authors:
+      - Liam Roditty
+      - Virginia Vassilevska Williams
+    id: https://doi.org/10.1145/2488608.2488673
+    type: paper
+    location: STOC 2013, 515–524
+    relationship: adapts
+related_formalizations:
+  - id: rhofloor@3a60e21ca1b4b3941b200b95472573f25c231af4
+    relationship: adapts
+    note: Ported from RhoFloor/FineGrainedApspSethAndTropicalFloor.lean and accompanying mathematical sketch 72 in the author's upstream Lean workspace.
+status:
+  scope: Proves exact gate-count lower bounds in the specified circuit models. The Boolean cubic statement
+    requires faithfulness to the natural-number product. The APSP headline states exact reduction identities,
+    with runtime transfers in companion lemmas. The diameter headline transfers cost bounds under explicit
+    hypotheses.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: ApspSethTropical.minPlusMM_tropical_add_ge_cube
+      file: ApspSethTropical/CircuitBounds.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: ApspSethTropical.minPlusMM_tropical_total_ge
+      file: ApspSethTropical/CircuitBounds.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: ApspSethTropical.mm_monotone_arith_mul_ge_cube
+      file: ApspSethTropical/CircuitBounds.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: ApspSethTropical.bmm_monotone_and_ge_sq
+      file: ApspSethTropical/CircuitBounds.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: ApspSethTropical.bmm_formal_monomial_and_ge_cube
+      file: ApspSethTropical/CircuitBounds.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: ApspSethTropical.strassen_recursive_beats_monotone_cube
+      file: ApspSethTropical/CircuitBounds.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: ApspSethTropical.apsp_minPlusMM_negTriangle_subcubic_web
+      file: ApspSethTropical/ApspReductions.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: ApspSethTropical.seth_to_ov_exact_equivalence
+      file: ApspSethTropical/SethDiameter.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: ApspSethTropical.ov_iff_diameter_eq_three
+      file: ApspSethTropical/SethDiameter.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: ApspSethTropical.not_ov_iff_diameter_eq_two
+      file: ApspSethTropical/SethDiameter.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: ApspSethTropical.sat_iff_ovGraph_diameter_eq_three
+      file: ApspSethTropical/SethDiameter.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+    - declaration: ApspSethTropical.diameter_2_vs_3_subquadratic_refutes_seth
+      file: ApspSethTropical/SethDiameter.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+      comparator_config: comparator.json
+automation:
+  methods:
+    - method: agent
+      framework: AI-assisted Lean proof development
+      prompting_notes: Paul Miller directed the original mathematical formalization.
+    - method: agent
+      framework: Codex through T3 Code
+      tool_setup: Lean 4.36.0 and Mathlib4 v4.36.0 on Linux
+      prompting_notes: Mechanical port, independent statement interface, axiom audit, and package metadata.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Mechanically verified with Lean 4.36.0 (`lake build --wfail`), `Audit.lean`, and `lake comparator` (including Nanoda). External human peer review has not yet been conducted.
+alignment:
+  namespace: ApspSethTropical
+  statements:
+    - source: PROOF.md theorem index (minPlusMM_tropical_add_ge_cube)
+      lean: ApspSethTropical.minPlusMM_tropical_add_ge_cube
+      module: Solution
+      status: proved
+    - source: PROOF.md theorem index (minPlusMM_tropical_total_ge)
+      lean: ApspSethTropical.minPlusMM_tropical_total_ge
+      module: Solution
+      status: proved
+    - source: PROOF.md theorem index (mm_monotone_arith_mul_ge_cube)
+      lean: ApspSethTropical.mm_monotone_arith_mul_ge_cube
+      module: Solution
+      status: proved
+    - source: PROOF.md theorem index (bmm_monotone_and_ge_sq)
+      lean: ApspSethTropical.bmm_monotone_and_ge_sq
+      module: Solution
+      status: proved
+    - source: PROOF.md theorem index (bmm_formal_monomial_and_ge_cube)
+      lean: ApspSethTropical.bmm_formal_monomial_and_ge_cube
+      module: Solution
+      status: proved
+    - source: PROOF.md theorem index (strassen_recursive_beats_monotone_cube)
+      lean: ApspSethTropical.strassen_recursive_beats_monotone_cube
+      module: Solution
+      status: proved
+    - source: PROOF.md theorem index (apsp_minPlusMM_negTriangle_subcubic_web)
+      lean: ApspSethTropical.apsp_minPlusMM_negTriangle_subcubic_web
+      module: Solution
+      status: proved
+    - source: PROOF.md theorem index (seth_to_ov_exact_equivalence)
+      lean: ApspSethTropical.seth_to_ov_exact_equivalence
+      module: Solution
+      status: proved
+    - source: PROOF.md theorem index (ov_iff_diameter_eq_three)
+      lean: ApspSethTropical.ov_iff_diameter_eq_three
+      module: Solution
+      status: proved
+    - source: PROOF.md theorem index (not_ov_iff_diameter_eq_two)
+      lean: ApspSethTropical.not_ov_iff_diameter_eq_two
+      module: Solution
+      status: proved
+    - source: PROOF.md theorem index (sat_iff_ovGraph_diameter_eq_three)
+      lean: ApspSethTropical.sat_iff_ovGraph_diameter_eq_three
+      module: Solution
+      status: proved
+    - source: PROOF.md theorem index (diameter_2_vs_3_subquadratic_refutes_seth)
+      lean: ApspSethTropical.diameter_2_vs_3_subquadratic_refutes_seth
+      module: Solution
+      status: proved

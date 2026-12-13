@@ -1,0 +1,26 @@
+name = "apsp_seth_tropical_n3"
+version = "0.1.0"
+defaultTargets = ["ApspSethTropical", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "ApspSethTropical"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Audit"
+needs = ["+Challenge:olean"]

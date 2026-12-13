@@ -1,0 +1,25 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ApspSethTropical.minPlusMM_tropical_add_ge_cube",
+    "ApspSethTropical.minPlusMM_tropical_total_ge",
+    "ApspSethTropical.mm_monotone_arith_mul_ge_cube",
+    "ApspSethTropical.bmm_monotone_and_ge_sq",
+    "ApspSethTropical.bmm_formal_monomial_and_ge_cube",
+    "ApspSethTropical.strassen_recursive_beats_monotone_cube",
+    "ApspSethTropical.apsp_minPlusMM_negTriangle_subcubic_web",
+    "ApspSethTropical.seth_to_ov_exact_equivalence",
+    "ApspSethTropical.ov_iff_diameter_eq_three",
+    "ApspSethTropical.not_ov_iff_diameter_eq_two",
+    "ApspSethTropical.sat_iff_ovGraph_diameter_eq_three",
+    "ApspSethTropical.diameter_2_vs_3_subquadratic_refutes_seth"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

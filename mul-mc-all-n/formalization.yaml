@@ -1,0 +1,405 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "mul-mc-all-n"
+  description: >-
+    Size, degree, and multiplicative-depth bounds for binary polynomial and
+    matrix multiplication, with exact rank results for Hankel and Toeplitz
+    subspaces and a binary matrix rank-distance construction.
+  authors:
+    - "Paul Miller"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Paul Miller"
+
+classification:
+  arxiv:
+    - "cs.CC"
+  msc2020:
+    - "68Q06"
+    - "68Q17"
+
+sources:
+  - title: "Unrestricted Boolean Multiplicative Complexity of Four-Term Binary Polynomial Multiplication: Rational Places, Hasse Jets, and the Failure of Nonlinear Feedback"
+    authors:
+      - "Gregory Morse"
+    id: "arXiv:2608.30238"
+    type: "paper"
+    relationship: "background"
+    location: "arXiv:2608.30238 (2026)"
+    note: "Established exact unrestricted MC(Mul_4) = 9 over F_2."
+  - title: "Gaussian elimination is not optimal"
+    authors:
+      - "Volker Strassen"
+    id: "https://doi.org/10.1007/BF02165411"
+    type: "paper"
+    relationship: "adapts"
+    location: "Numerische Mathematik 13 (1969), 354-356"
+    note: "7-multiplication 2 x 2 matrix multiplication identity adapted over F_2 as the depth-1 circuit witness mc_f2mm2_le_7 (shown sharp for semantic deg <= 2 by mc_f2mm2_deg2_ge_7)."
+  - title: "Theory of Codes with Maximum Rank Distance"
+    authors:
+      - "Ernst M. Gabidulin"
+    id: "https://www.mathnet.ru/eng/ppi967"
+    type: "paper"
+    relationship: "adapts"
+    location: "Problems of Information Transmission 21(1) (1985), 1-12"
+    note: "Linearized-polynomial MRD matrix code construction adapted over GaloisField 2 n as gabidulin_mrd_matrix_code."
+  - title: "A 5/2 n^2-Lower Bound for the Rank of n x n-Matrix Multiplication over Arbitrary Fields"
+    authors:
+      - "Markus Bläser"
+    type: "paper"
+    relationship: "background"
+    location: "Proc. FOCS 1999, pp. 45-50"
+    note: "Bilinear tensor-rank lower bound for matrix multiplication; distinct from the unrestricted non-bilinear Boolean model proved here."
+  - title: "Multiplicative Complexity of Matrix Multiplication over F_2 Exceeds 2n^2"
+    authors:
+      - "Yuki Obuchi"
+    id: "https://github.com/ObuchiYuki/f2-matmul-and-complexity"
+    type: "preprint"
+    relationship: "background"
+    location: "GitHub preprint & Lean 4 formalization (December 2026)"
+    note: "Independently derives the identical unrestricted 2n^2 - n lower bound for all n >= 1 as its baseline and proves L(MM_n) >= 2n^2 + floor(n/100) + 1 for n >= 400 in Lean 4 (and > (2 + 1/128)n^2 for n >= 10^6 via exact-arithmetic certificate), strictly stronger than our square bound 2n^2 - n for n >= 400."
+  - title: "Multiplicative Complexity of Vector Valued Boolean Functions"
+    authors:
+      - "Joan Boyar"
+      - "Magnus Gausdal Find"
+    id: "arXiv:1407.6169"
+    type: "paper"
+    relationship: "background"
+    location: "arXiv:1407.6169 (2014 preliminary version; 2018 extended version)"
+    note: "Proves an eventual > 3.52n multiplicative complexity lower bound for single-AND-layer quadratic circuits computing binary extension-field multiplication (distinct from our all-wire semantic IsDeg2Program model on polyMulF2 n)."
+  - title: "On Spaces of Linear Transformations with Bounded Rank"
+    authors:
+      - "Harley Flanders"
+    type: "paper"
+    relationship: "background"
+    location: "J. London Math. Soc. 37 (1962), 10-16"
+    note: "Classical matrix rank-subspace theorem whose kernel-block vanishing proof step (B_22 = 0) assumes |F| > r and fails over F_2 (explicitly witnessed by flanders_f2_b22_counterexample), even though the dimension theorem itself survives over F_2; bypassed here via explicit maximum rank-distance subspaces relative to the Hankel ambient space and Gabidulin MRD matrix codes."
+  - title: "Spaces of Hankel matrices over finite fields"
+    authors:
+      - "Roy Meshulam"
+    id: "https://doi.org/10.1016/0024-3795(93)00158-V"
+    type: "paper"
+    relationship: "adapts"
+    location: "Linear Algebra and its Applications 218 (1995), 73-76"
+    note: "Established the sharp dimension bound and finite-field construction for bounded-rank square Hankel matrix subspaces; formalized and extended here to rectangular p x q Hankel and Toeplitz subspaces over every prime field ZMod p."
+  - title: "Distribution of Bordered Persymmetric Matrices in a Finite Field"
+    authors:
+      - "David E. Daykin"
+    type: "paper"
+    relationship: "formalizes"
+    location: "J. Reine Angew. Math. 203 (1960), 47-54"
+    note: "Binary Hankel rank distribution formalized here as daykin_exact_spectrum."
+
+related_formalizations:
+  - id: "rhofloor@3a60e21ca1b4b3941b200b95472573f25c231af4"
+    relationship: "adapts"
+    note: "Ported from MulAllNMCFloor, MulMCSuperLogStarFloor, MulMCBoundedDepthLinearFloor, and MatrixMulMCFloor in the author's upstream Lean workspace."
+
+status:
+  scope: >-
+    The audited statements cover the 2n + k floors, the exact alternating-schedule
+    square-root improvement, the sharp rectangular Hankel and Toeplitz rank-space
+    bounds, the explicit F_2 counterexample to Flanders' kernel-block vanishing step
+    (B_22 = 0), the Daykin spectrum, the MacWilliams degree-two floor, fixed-depth
+    and unrestricted size-depth bounds, and matrix multiplication floors and witnesses.
+    The binary rank-distance and rank-space theorems are stated independently of the
+    circuit model.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "MulMCAllN.polyMulF2_mc_ge_two_n_plus_one"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.polyMulF2_b2Circuit_ge_two_n_plus_one"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.polyMulF2_mc_ge_two_n_plus_two"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.polyMulF2_b2Circuit_ge_two_n_plus_two"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.polyMulF2_mc_unbounded_slack"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.polyMulF2_b2Circuit_unbounded_slack"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.polyMulF2_7_mc_le_22"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.hankel_span_dim_le_D"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.mc_polyMulF2Sym_alternating_sqrt"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.hankel_rank_le_subspace_finrank_le"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.hankel_rank_le_subspace_sharp"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.toeplitz_rank_le_subspace_finrank_le"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.toeplitz_rank_le_subspace_sharp"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.flanders_f2_b22_counterexample"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.daykin_exact_spectrum"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.deg2_mc_macwilliams_moment_floor"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.deg2_mc_macwilliams_linear"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.polyMulF2_master_size_multDepth_ineq"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.polyMulF2_const_multDepth_mc_linear_floor"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.polyMulF2_const_multDepth_mc_linear_floor_asymptotic"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.polyMulF2_unrestricted_size_multDepth_tradeoff"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.mc_f2mmRect_ge"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.mc_f2mm_ge_two_n2_sub_n"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.deg2_mc_f2mm_plotkin_sqrt_log"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.mc_f2mm2_deg2_ge_7"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.mc_f2mm2_le_7"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.gabidulin_mrd_matrix_code"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.matrix_rank_le_subspace_finrank_le"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "MulMCAllN.matrix_rank_le_subspace_sharp"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "frontier LLM coding agents (Gemini / Claude / GPT family)"
+      framework: "AI-assisted mathematical formalization"
+      tool_setup: "Lean 4.36.0, Mathlib4 v4.36.0, Lake Comparator, and Nanoda."
+      prompting_notes: >-
+        Interactive proof engineering directed by Paul Miller and verified exclusively
+        against the Lean 4.36.0 kernel, Audit.lean, and Nanoda (`lake comparator`), with
+        zero sorry outside Challenge.lean and zero native_decide.
+
+fidelity:
+  divergences: >-
+    The port splits the polynomial proof at its automorphism section and
+    translates the source circuit types to the textbook statement interface.
+    The Strassen upper bound is stated as existence of a circuit with the
+    verified size, degree, depth, and function.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Lean 4.36.0 with Mathlib v4.36.0. The Audit target compares the challenge
+    and solution environments and checks the transitive foundations of the
+    headline theorems and the shared definitions. The comparator configuration
+    requests independent kernel checking.
+
+alignment:
+  namespace: "MulMCAllN"
+  statements:
+    - source: "PROOF.md theorem index (polyMulF2_mc_ge_two_n_plus_one)"
+      lean: "MulMCAllN.polyMulF2_mc_ge_two_n_plus_one"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (polyMulF2_b2Circuit_ge_two_n_plus_one)"
+      lean: "MulMCAllN.polyMulF2_b2Circuit_ge_two_n_plus_one"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (polyMulF2_mc_ge_two_n_plus_two)"
+      lean: "MulMCAllN.polyMulF2_mc_ge_two_n_plus_two"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (polyMulF2_b2Circuit_ge_two_n_plus_two)"
+      lean: "MulMCAllN.polyMulF2_b2Circuit_ge_two_n_plus_two"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (polyMulF2_mc_unbounded_slack)"
+      lean: "MulMCAllN.polyMulF2_mc_unbounded_slack"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (polyMulF2_b2Circuit_unbounded_slack)"
+      lean: "MulMCAllN.polyMulF2_b2Circuit_unbounded_slack"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (polyMulF2_7_mc_le_22)"
+      lean: "MulMCAllN.polyMulF2_7_mc_le_22"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (hankel_span_dim_le_D)"
+      lean: "MulMCAllN.hankel_span_dim_le_D"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (mc_polyMulF2Sym_alternating_sqrt)"
+      lean: "MulMCAllN.mc_polyMulF2Sym_alternating_sqrt"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (hankel_rank_le_subspace_finrank_le)"
+      lean: "MulMCAllN.hankel_rank_le_subspace_finrank_le"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (hankel_rank_le_subspace_sharp)"
+      lean: "MulMCAllN.hankel_rank_le_subspace_sharp"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (toeplitz_rank_le_subspace_finrank_le)"
+      lean: "MulMCAllN.toeplitz_rank_le_subspace_finrank_le"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (toeplitz_rank_le_subspace_sharp)"
+      lean: "MulMCAllN.toeplitz_rank_le_subspace_sharp"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (flanders_f2_b22_counterexample)"
+      lean: "MulMCAllN.flanders_f2_b22_counterexample"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (daykin_exact_spectrum)"
+      lean: "MulMCAllN.daykin_exact_spectrum"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (deg2_mc_macwilliams_moment_floor)"
+      lean: "MulMCAllN.deg2_mc_macwilliams_moment_floor"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (deg2_mc_macwilliams_linear)"
+      lean: "MulMCAllN.deg2_mc_macwilliams_linear"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (polyMulF2_master_size_multDepth_ineq)"
+      lean: "MulMCAllN.polyMulF2_master_size_multDepth_ineq"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (polyMulF2_const_multDepth_mc_linear_floor)"
+      lean: "MulMCAllN.polyMulF2_const_multDepth_mc_linear_floor"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (polyMulF2_const_multDepth_mc_linear_floor_asymptotic)"
+      lean: "MulMCAllN.polyMulF2_const_multDepth_mc_linear_floor_asymptotic"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (polyMulF2_unrestricted_size_multDepth_tradeoff)"
+      lean: "MulMCAllN.polyMulF2_unrestricted_size_multDepth_tradeoff"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (mc_f2mmRect_ge)"
+      lean: "MulMCAllN.mc_f2mmRect_ge"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (mc_f2mm_ge_two_n2_sub_n)"
+      lean: "MulMCAllN.mc_f2mm_ge_two_n2_sub_n"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (deg2_mc_f2mm_plotkin_sqrt_log)"
+      lean: "MulMCAllN.deg2_mc_f2mm_plotkin_sqrt_log"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (mc_f2mm2_deg2_ge_7)"
+      lean: "MulMCAllN.mc_f2mm2_deg2_ge_7"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (mc_f2mm2_le_7)"
+      lean: "MulMCAllN.mc_f2mm2_le_7"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (gabidulin_mrd_matrix_code)"
+      lean: "MulMCAllN.gabidulin_mrd_matrix_code"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (matrix_rank_le_subspace_finrank_le)"
+      lean: "MulMCAllN.matrix_rank_le_subspace_finrank_le"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md theorem index (matrix_rank_le_subspace_sharp)"
+      lean: "MulMCAllN.matrix_rank_le_subspace_sharp"
+      module: "Solution"
+      status: "proved"

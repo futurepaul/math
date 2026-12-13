@@ -1,0 +1,237 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "mul-mc-finite-ladder"
+  description: >-
+    Standalone Lean 4 formalization of unconditional multiplicative-complexity bounds
+    for five polynomial products over F_2. Covers unrestricted free-affine Boolean
+    circuits, nonlinear gate counts over the full basis of 16 binary Boolean
+    operations, and explicit bilinear upper-bound witnesses.
+  authors:
+    - "Paul Miller"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Paul Miller"
+
+classification:
+  arxiv:
+    - "cs.CC"
+  msc2020:
+    - "68Q06"
+    - "68Q17"
+
+sources:
+  - title: "Multiplicative Complexity of Five Binary Polynomial Products"
+    authors:
+      - "Paul Miller"
+    type: "original-proof"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      Mathematical exposition and theorem concordance in PROOF.md.
+  - title: "Unrestricted Boolean Multiplicative Complexity of Four-Term Binary Polynomial Multiplication: Rational Places, Hasse Jets, and the Failure of Nonlinear Feedback"
+    authors:
+      - "Gregory Morse"
+    id: "arXiv:2608.30238"
+    type: "paper"
+    location: "arXiv:2608.30238 (2026)"
+    relationship: "background"
+    note: >-
+      Established exact unrestricted MC(Mul_4) = 9 (and MC(Mul_3) = 6) over F_2 in Lean 4;
+      this package continues the same unrestricted non-bilinear model for Mul_{4,5} through Mul_7.
+  - title: "Five, Six, and Seven-Term Karatsuba-Like Formulae"
+    authors:
+      - "Peter L. Montgomery"
+    id: "doi:10.1109/TC.2005.49"
+    type: "paper"
+    location: "IEEE Transactions on Computers 54(3) (2005), pp. 362-369"
+    relationship: "background"
+    note: >-
+      Source of the symmetric 13-multiplication witness for Mul_5, formalized in
+      MulMCFiniteLadder/Mul5/Floor.lean.
+
+status:
+  scope: >-
+    Proves 11 <= MC(Mul_{4,5}) <= 12, 12 <= MC(Mul_5) <= 13,
+    13 <= MC(Mul_{5,6}) <= 16, 14 <= MC(Mul_6) <= 17, and
+    16 <= MC(Mul_7) <= 22. Every lower bound is stated for unrestricted
+    MCCircuit gate counts and for B2Circuit nonlinear gate counts. The five
+    upper bounds are explicit bilinear MCCircuit witnesses. The counts below
+    describe the completed proofs. Challenge.lean supplies the corresponding
+    statements with 15 intentional proof placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "MulMCFiniteLadder.mul_4_5_mc_ge_11"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "MulMCFiniteLadder.mul_4_5_b2_nl_ge_11"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "MulMCFiniteLadder.mul_4_5_mc_le_12"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "MulMCFiniteLadder.mul_5_mc_ge_12"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "MulMCFiniteLadder.mul_5_b2_nl_ge_12"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "MulMCFiniteLadder.mul_5_mc_le_13"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "MulMCFiniteLadder.mul_5_6_mc_ge_13"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "MulMCFiniteLadder.mul_5_6_b2_nl_ge_13"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "MulMCFiniteLadder.mul_5_6_mc_le_16"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "MulMCFiniteLadder.mul_6_mc_ge_14"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "MulMCFiniteLadder.mul_6_b2_nl_ge_14"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "MulMCFiniteLadder.mul_6_mc_le_17"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "MulMCFiniteLadder.mul_7_mc_ge_16"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "MulMCFiniteLadder.mul_7_b2_nl_ge_16"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+    - declaration: "MulMCFiniteLadder.mul_7_mc_le_22"
+      file: "Solution.lean"
+      sorry_count: 0
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "LLM coding agents"
+      framework: "AI-assisted proof engineering and standalone Lean 4 port"
+      tool_setup: >-
+        Lean 4.36.0 and Mathlib v4.36.0. The finite certificate and coverage
+        checks use kernel reduction. The solution also uses standard Mathlib
+        tactics for symbolic arguments.
+  notes: >-
+    Audit.lean checks declaration parity and the permitted axioms.
+    comparator.json enables Nanoda for Comparator runs.
+
+fidelity:
+  divergences: >-
+    The lower bounds have separate declarations for the two circuit models.
+    Each upper bound is expressed as existence of an MCCircuit that evaluates
+    to the target on every Boolean input, with the stated bound on its size.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The local audit compares shared definition bodies and types, inductive
+    constructor signatures, and the 15 headline theorem types, then checks
+    the transitive axioms of the solution and its master theorem.
+
+alignment:
+  namespace: "MulMCFiniteLadder"
+  statements:
+    - source: "PROOF.md Section 1 (Exact nonlinear gate compilation)"
+      lean: "MulMCFiniteLadder.Foundation.b2Circuit_to_mcCircuit_mcSize"
+      module: "MulMCFiniteLadder.Foundation.B2Bridge"
+      status: "proved"
+      note: "Evaluation preservation is proved by b2Circuit_to_mcCircuit_eval."
+    - source: "PROOF.md Section 2.1 (Rank-two closure)"
+      lean: "MulMCFiniteLadder.Foundation.rk2Closure_isMulClosedIn"
+      module: "MulMCFiniteLadder.Foundation.ClosureEngine"
+      status: "proved"
+    - source: "PROOF.md Section 2.3 (Affine restriction)"
+      lean: "MulMCFiniteLadder.Mul6.Core.mc_ge_of_homomorphism_drop_by_one"
+      module: "MulMCFiniteLadder.Mul6.CoreBase"
+      status: "proved"
+    - source: "PROOF.md Section 4 (Bilinear witnesses)"
+      lean: "MulMCFiniteLadder.Mul6.Core.polyMulF2Asym_mc_upper_of_bilinear"
+      module: "MulMCFiniteLadder.Mul6.Core"
+      status: "proved"
+    - source: "PROOF.md Section 5 (Mul_{4,5})"
+      lean: "MulMCFiniteLadder.mul_4_5_mc_ge_11"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md Section 5 (Mul_{4,5})"
+      lean: "MulMCFiniteLadder.mul_4_5_b2_nl_ge_11"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md Section 5 (Mul_{4,5})"
+      lean: "MulMCFiniteLadder.mul_4_5_mc_le_12"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md Section 5 (Mul_5)"
+      lean: "MulMCFiniteLadder.mul_5_mc_ge_12"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md Section 5 (Mul_5)"
+      lean: "MulMCFiniteLadder.mul_5_b2_nl_ge_12"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md Section 5 (Mul_5)"
+      lean: "MulMCFiniteLadder.mul_5_mc_le_13"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md Section 5 (Mul_{5,6})"
+      lean: "MulMCFiniteLadder.mul_5_6_mc_ge_13"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md Section 5 (Mul_{5,6})"
+      lean: "MulMCFiniteLadder.mul_5_6_b2_nl_ge_13"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md Section 5 (Mul_{5,6})"
+      lean: "MulMCFiniteLadder.mul_5_6_mc_le_16"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md Section 5 (Mul_6)"
+      lean: "MulMCFiniteLadder.mul_6_mc_ge_14"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md Section 5 (Mul_6)"
+      lean: "MulMCFiniteLadder.mul_6_b2_nl_ge_14"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md Section 5 (Mul_6)"
+      lean: "MulMCFiniteLadder.mul_6_mc_le_17"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md Section 5 (Mul_7)"
+      lean: "MulMCFiniteLadder.mul_7_mc_ge_16"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md Section 5 (Mul_7)"
+      lean: "MulMCFiniteLadder.mul_7_b2_nl_ge_16"
+      module: "Solution"
+      status: "proved"
+    - source: "PROOF.md Section 5 (Mul_7)"
+      lean: "MulMCFiniteLadder.mul_7_mc_le_22"
+      module: "Solution"
+      status: "proved"

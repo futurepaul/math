@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MulMCFiniteLadder.mul_4_5_mc_ge_11",
+    "MulMCFiniteLadder.mul_4_5_b2_nl_ge_11",
+    "MulMCFiniteLadder.mul_4_5_mc_le_12",
+    "MulMCFiniteLadder.mul_5_mc_ge_12",
+    "MulMCFiniteLadder.mul_5_b2_nl_ge_12",
+    "MulMCFiniteLadder.mul_5_mc_le_13",
+    "MulMCFiniteLadder.mul_5_6_mc_ge_13",
+    "MulMCFiniteLadder.mul_5_6_b2_nl_ge_13",
+    "MulMCFiniteLadder.mul_5_6_mc_le_16",
+    "MulMCFiniteLadder.mul_6_mc_ge_14",
+    "MulMCFiniteLadder.mul_6_b2_nl_ge_14",
+    "MulMCFiniteLadder.mul_6_mc_le_17",
+    "MulMCFiniteLadder.mul_7_mc_ge_16",
+    "MulMCFiniteLadder.mul_7_b2_nl_ge_16",
+    "MulMCFiniteLadder.mul_7_mc_le_22"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
